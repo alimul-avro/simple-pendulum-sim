@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Pendulum Simulator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="css/stylesheet1.css"> 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .sim-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .sim-section {
+            flex: 1;
+        }
+        .info-section {
+            flex: 1;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tab {
+            padding: 8px 16px;
+            border: none;
+            background-color: #e9ecef;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .tab.active {
+            background-color: #007bff;
+            color: white;
+        }
+        .html-math {
+            font-family: "Times New Roman", Times, serif;
+        }
+        .vars {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .vars li {
+            margin-bottom: 8px;
+        }
+        .display-equation {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .control_group {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .slider_container {
+            margin: 10px 0;
+        }
+        .slider_container label {
+            display: inline-block;
+            width: 100px;
+        }
+        .slider_container input[type="range"] {
+            width: 200px;
+            vertical-align: middle;
+        }
+        .slider_container input[type="number"] {
+            width: 60px;
+            margin-left: 10px;
+        }
+        .checkbox_container {
+            margin: 10px 0;
+        }
+        .checkbox_container label {
+            margin-right: 20px;
+        }
+        .horiz_tabs {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 10px;
+        }
+        .horiz_tabs li {
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            background-color: #e9ecef;
+        }
+        .horiz_tabs li.selected {
+            background-color: #007bff;
+            color: white;
+        }
+        .control_container {
+            margin: 20px 0;
+        }
+        .question {
+            background-color: #ddf;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .answer {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        .icon-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            padding: 5px;
+            color: #007bff;
+            transition: color 0.3s;
+        }
+        .icon-button:hover {
+            color: #0056b3;
+        }
+        .control-icon {
+            margin-right: 5px;
+            color: #666;
+        }
+        .vector-icon {
+            font-style: italic;
+            font-weight: bold;
+        }
+        .physics-diagram {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.2em;
+        }
+        .physics-diagram i {
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-clock"></i> Pendulum Simulator</h1>
+            <div class="controls">
+                <button class="btn" onclick="app.eval('ANGLE=0.3;ANGLE_VELOCITY=0;')">
+                    <i class="fas fa-angle-right"></i> Small
+                </button>
+                <button class="btn" onclick="app.eval('ANGLE=1;ANGLE_VELOCITY=0;')">
+                    <i class="fas fa-angle-right"></i> Medium
+                </button>
+                <button class="btn" onclick="app.eval('ANGLE=3;ANGLE_VELOCITY=0;')">
+                    <i class="fas fa-angle-right"></i> Big
+                </button>
+                <button class="btn" onclick="app.eval('ANGLE=0;ANGLE_VELOCITY=8;')">
+                    <i class="fas fa-bolt"></i> Fast
+                </button>
+            </div>
+</div>
+
+<ul id="header_bar" class="horiz_tabs">
+  <li class="sim selected"><i class="fas fa-play"></i> Sim</li>
+            <li class="graph"><i class="fas fa-chart-line"></i> Graph</li>
+  <li class="time_graph"><i class="fas fa-clock"></i> Time Graph</li>
+  <li class="multi_graph"><i class="fas fa-chart-bar"></i> Multi Graph</li>
+</ul>
+
+        <div id="container" class="control_container">
+            <div id="div_graph"></div>
+            <div id="div_time_graph"></div>
+            <div id="sim_applet"></div>
+            
+            <div id="sim_controls" class="control_group">
+                <div class="slider_container">
+                    <label><i class="fas fa-gravity"></i> Gravity:</label>
+                    <input type="range" id="gravity_slider" min="0" max="20" step="0.1" value="9.8">
+                    <input type="number" id="gravity_value" value="9.8" step="0.1">
+  </div>
+                <div class="slider_container">
+                    <label><i class="fas fa-weight-hanging"></i> Mass:</label>
+                    <input type="range" id="mass_slider" min="0.1" max="10" step="0.1" value="1">
+                    <input type="number" id="mass_value" value="1" step="0.1">
+  </div>
+                <div class="slider_container">
+                    <label><i class="fas fa-ruler"></i> Length:</label>
+                    <input type="range" id="length_slider" min="0.1" max="10" step="0.1" value="1">
+                    <input type="number" id="length_value" value="1" step="0.1">
+  </div>
+                <div class="slider_container">
+                    <label><i class="fas fa-wind"></i> Damping:</label>
+                    <input type="range" id="damping_slider" min="0" max="1" step="0.01" value="0">
+                    <input type="number" id="damping_value" value="0" step="0.01">
+  </div>
+                <div class="checkbox_container">
+  <label id="label_show_sim">
+                        <input type="checkbox" id="show_sim" checked> <i class="fas fa-eye"></i> Show Simulation
+  </label>
+  <label id="label_terminal">
+                        <input type="checkbox" id="show_terminal"> <i class="fas fa-terminal"></i> Terminal
+  </label>
+                </div>
+            </div>
+
+            <div id="graph_controls" class="control_group">
+                <div class="slider_container">
+                    <label><i class="fas fa-expand"></i> Graph Scale:</label>
+                    <input type="range" id="graph_scale_slider" min="0.1" max="10" step="0.1" value="1">
+                    <input type="number" id="graph_scale_value" value="1" step="0.1">
+                </div>
+            </div>
+
+            <div id="time_graph_controls" class="control_group">
+                <div class="slider_container">
+                    <label><i class="fas fa-clock"></i> Time Scale:</label>
+                    <input type="range" id="time_scale_slider" min="0.1" max="10" step="0.1" value="1">
+                    <input type="number" id="time_scale_value" value="1" step="0.1">
+                </div>
+            </div>
+
+            <div id="div_terminal">
+                <textarea id="term_output" cols="80" rows="20" wrap="soft"></textarea>
+                <br>
+    <label style="display:inline-block"><i class="fas fa-terminal"></i> command >
+      <input type="text" id="term_input" size="80">
+    </label>
+  </div>
+</div>
+
+        <div class="info-section">
+            <h2><i class="fas fa-info-circle"></i> About the Simulation</h2>
+            <p>This is a physics-based simulation of a simple pendulum. You can:</p>
+            <ul>
+                <li><i class="fas fa-arrows-alt"></i> Drag the pendulum to change starting position</li>
+                <li><i class="fas fa-sliders-h"></i> Modify gravity, mass, or friction</li>
+                <li><i class="fas fa-chart-line"></i> View various graphs of the motion</li>
+</ul>
+
+            <h2><i class="fas fa-lightbulb"></i> Physics - Rotational Method</h2>
+            <div class="physics-diagram">
+                <i class="fas fa-circle-notch fa-spin"></i> Pendulum Variables
+            </div>
+            <p>The pendulum is modeled as a point mass at the end of a massless rod. We define the following variables:</p>
+<ul class="vars">
+                <li><span class="html-math">θ = angle of pendulum (0=vertical)</span></li>
+                <li><span class="html-math">R = length of rod</span></li>
+                <li><span class="html-math">T = tension in rod</span></li>
+                <li><span class="html-math">m = mass of pendulum</span></li>
+                <li><span class="html-math">g = gravitational constant</span></li>
+</ul>
+
+            <p>We will derive the equation of motion for the pendulum using the rotational analog of Newton's second law for motion about a fixed axis, which is τ = I α where:</p>
+<ul class="vars">
+                <li><span class="html-math">τ = net torque</span></li>
+                <li><span class="html-math">I = rotational inertia</span></li>
+                <li><span class="html-math">α = θ'' = angular acceleration</span></li>
+</ul>
+
+            <div class="physics-diagram">
+                <i class="fas fa-arrows-alt"></i> Vector Components
+            </div>
+
+            <p>The rotational inertia about the pivot is I = m R². Torque can be calculated as the vector cross product of the position vector and the force. The magnitude of the torque due to gravity works out to be τ = −R m g sin θ. So we have:</p>
+
+            <p class="html-math display-equation">−R m g sin θ = m R² α</p>
+
+            <p>which simplifies to:</p>
+
+            <p class="html-math display-equation">θ'' = −g/R sin θ</p>
+
+<p>This is the equation of motion for the pendulum.</p>
+
+<h2><i class="fas fa-calculator"></i> Numerical Solution</h2>
+            <p>To solve the equations of motion numerically, we use the Runge Kutta method for solving sets of ordinary differential equations. First we define a variable for the angular velocity ω = θ'. Then we can write the second order equation as two first order equations:</p>
+
+            <p class="html-math display-equation">θ' = ω</p>
+            <p class="html-math display-equation">ω' = −g/R sin θ</p>
+
+<p>This is the form needed for using the Runge-Kutta method.</p>
+</div>
+</div>
+
+    <script type="text/javascript" src="js/MathJax.js"></script>
+<script src="js/PendulumApp-en.js"></script>
+<script>
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // Initialize sliders
+        function initializeSliders() {
+            const sliders = {
+                gravity: { min: 0, max: 20, step: 0.1, default: 9.8 },
+                mass: { min: 0.1, max: 10, step: 0.1, default: 1 },
+                length: { min: 0.1, max: 10, step: 0.1, default: 1 },
+                damping: { min: 0, max: 1, step: 0.01, default: 0 }
+            };
+
+            for (const [key, config] of Object.entries(sliders)) {
+                const slider = document.getElementById(`${key}_slider`);
+                const value = document.getElementById(`${key}_value`);
+                
+                slider.addEventListener('input', function() {
+                    value.value = this.value;
+                    app.eval(`${key.toUpperCase()}=${this.value};`);
+                });
+
+                value.addEventListener('change', function() {
+                    slider.value = this.value;
+                    app.eval(`${key.toUpperCase()}=${this.value};`);
+                });
+            }
+        }
+
+  (function build() {
+    var elem_ids = {
+      tab_list: 'header_bar',
+      container: 'container',
+      term_output: 'term_output',
+      term_input: 'term_input',
+      sim_applet: 'sim_applet',
+      div_graph: 'div_graph',
+      graph_controls: 'graph_controls',
+      sim_controls: 'sim_controls',
+      div_terminal: 'div_terminal',
+      div_time_graph: 'div_time_graph',
+      time_graph_controls: 'time_graph_controls',
+      div_multi_graph: 'div_multi_graph',
+      multi_graph_controls: 'multi_graph_controls',
+      label_terminal: 'label_terminal',
+      show_terminal: 'show_terminal',
+      show_sim: 'show_sim',
+      images_dir: '../common'
+    };
+    app = new sims$pendulum$PendulumApp(elem_ids);
+    app.defineNames('app');
+    app.eval('DRIVE_AMPLITUDE=0;DAMPING=0;GRAVITY=9.8;ANGLE=1;ANGLE_VELOCITY=0;');
+    app.setup();
+            
+            // Initialize sliders after app setup
+            initializeSliders();
+
+    window.addEventListener('blur', function(event){
+      app.eval('FIRING=false;', /*output=*/false);
+    }, /*capturing=*/false);
+    window.addEventListener('focus', function(event){
+      app.eval('FIRING=true;', /*output=*/false);
+    }, /*capturing=*/false);
+  }());
+
+        // Start the simulation
+  app.start();
+</script>
+</body>
+</html>

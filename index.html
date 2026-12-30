@@ -177,6 +177,16 @@
         .physics-diagram i {
             margin: 0 5px;
         }
+    
+        /* Phones: wrap the header and tabs instead of widening the page */
+        @media (max-width: 700px) {
+            body { padding: 10px; }
+            .container { padding: 14px; }
+            .header, .controls, .horiz_tabs, .tabs { flex-wrap: wrap; }
+            .header { gap: 12px; }
+            canvas { max-width: 100%; }
+            img { max-width: 100%; height: auto; }
+        }
     </style>
 </head>
 <body>
@@ -320,7 +330,8 @@
 </div>
 </div>
 
-    <script type="text/javascript" src="js/MathJax.js"></script>
+    <script type="text/x-mathjax-config">MathJax.Hub.Config({ showMathMenu: false, messageStyle: "none", menuSettings: { zoom: "None" } });</script>
+<script type="text/javascript" src="js/MathJax.js"></script>
 <script src="js/PendulumApp-en.js"></script>
 <script>
         function showTab(tabName) {
@@ -372,7 +383,7 @@
       label_terminal: 'label_terminal',
       show_terminal: 'show_terminal',
       show_sim: 'show_sim',
-      images_dir: '../common'
+      images_dir: 'images'
     };
     app = new sims$pendulum$PendulumApp(elem_ids);
     app.defineNames('app');

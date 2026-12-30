@@ -17,6 +17,11 @@
 - Interactive pendulum dynamics simulation (`js/PendulumApp-en.js`) with live parameter tuning.
 - Vector and force diagrams (`images/pendulum_forces.gif`, `images/i_j_vectors.gif`) with MathJax equation rendering.
 
+## Credits
+
+- The simulation engine in `js/PendulumApp-en.js` is [myPhysicsLab](https://github.com/myphysicslab/myphysicslab) by Erik Neumann, used under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+- Equations are rendered with [MathJax](https://www.mathjax.org/), also under the Apache License 2.0.
+
 ## Quick Start
 
 Open `index.html` in any modern web browser (or serve locally with `python -m http.server 8000`).

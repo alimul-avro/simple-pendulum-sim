@@ -15,7 +15,7 @@
 <!-- tour:start (made from the release notes and the tour on alimul-avro.github.io, so edit it there) -->
 ## Try it live
 
-Drag a pendulum and watch the graphs. **[Open Pendulum Simulator](https://alimul-avro.github.io/pendulum-simulator/)**. It is free and runs in your browser.
+OUTDATED TEST LINE. **[Open Pendulum Simulator](https://alimul-avro.github.io/pendulum-simulator/)**. It is free and runs in your browser.
 
 <a href="https://alimul-avro.github.io/pendulum-simulator/"><img src="https://alimul-avro.github.io/home/img/tool-pendulum-simulator.webp" width="560" alt="Pendulum Simulator" /></a>
 <!-- tour:end -->
